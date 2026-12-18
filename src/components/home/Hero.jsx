@@ -7,7 +7,7 @@ import Button from '../ui/Button';
 import { getSettings } from '../../utils/api';
 
 export default function Hero() {
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
   const [heroSubtitle, setHeroSubtitle] = useState('');
 
   useEffect(() => {

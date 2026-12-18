@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HiPaperAirplane, HiSparkles, HiEnvelope, HiCheckCircle, HiArrowTopRightOnSquare } from 'react-icons/hi2';
-import { RiShoppingBag3Line, RiTiktokLine, RiInstagramLine, RiYoutubeLine, RiTwitterXLine } from 'react-icons/ri';
+import { RiShoppingBag3Line, RiYoutubeLine, RiInstagramLine } from 'react-icons/ri';
+import { SiFiverr } from 'react-icons/si';
 import AnimatedSection from '../ui/AnimatedSection';
 import SectionTitle from '../ui/SectionTitle';
 import Card from '../ui/Card';
@@ -10,7 +11,7 @@ import { getSettings } from '../../utils/api';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
 
   useEffect(() => {
     getSettings()
@@ -239,10 +240,21 @@ export default function Contact() {
               </div>
               <div className="flex items-center gap-2">
                 {[
-                  { icon: RiTiktokLine, href: 'https://tiktok.com', label: 'TikTok' },
-                  { icon: RiInstagramLine, href: 'https://instagram.com', label: 'Instagram' },
-                  { icon: RiYoutubeLine, href: 'https://youtube.com', label: 'YouTube' },
-                  { icon: RiTwitterXLine, href: 'https://twitter.com', label: 'Twitter' },
+                  {
+                    icon: RiInstagramLine,
+                    href: 'https://www.instagram.com/vitalistudio.clips/',
+                    label: 'Instagram (@vitalistudio.clips)',
+                  },
+                  {
+                    icon: RiYoutubeLine,
+                    href: 'https://www.youtube.com/@vitali.studio',
+                    label: 'YouTube (@vitali.studio)',
+                  },
+                  {
+                    icon: SiFiverr,
+                    href: fiverrUrl || 'https://www.fiverr.com/vitali_tech',
+                    label: 'Fiverr (Profil Officiel)',
+                  },
                 ].map((s, idx) => (
                   <a
                     key={idx}
@@ -250,6 +262,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
+                    title={s.label}
                     className="p-2.5 rounded-xl bg-dark-600 hover:bg-gradient-accent text-gray-300 hover:text-white transition duration-300"
                   >
                     <s.icon className="w-4 h-4" />

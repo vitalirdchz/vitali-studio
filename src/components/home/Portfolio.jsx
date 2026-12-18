@@ -254,7 +254,7 @@ export default function Portfolio() {
               <div className="flex items-center justify-between">
                 <span className="text-xs text-gray-400">{selectedVideo.description}</span>
                 <a
-                  href="https://www.fiverr.com"
+                  href="https://www.fiverr.com/vitali_tech"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-accent text-white text-xs font-semibold hover:shadow-lg shadow-accent-rose/20 transition"

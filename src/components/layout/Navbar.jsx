@@ -17,7 +17,7 @@ export default function Navbar() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
 
   // Fermeture automatique du menu mobile lors du changement de route
   useEffect(() => {

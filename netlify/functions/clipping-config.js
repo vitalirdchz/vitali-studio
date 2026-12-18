@@ -7,7 +7,7 @@ const DEFAULT_CLIPPING_CONFIG = {
   title: 'Clipping Vidéo (TikTok / Reels / Shorts)',
   subtitle:
     'Transformez vos vidéos longues en formats courts viraux et percutants sans aucun abonnement.',
-  fiverrUrl: 'https://www.fiverr.com',
+  fiverrUrl: 'https://www.fiverr.com/vitali_tech',
   packs: [
     {
       id: 'pack-decouverte',
@@ -127,7 +127,7 @@ export const handler = async (event) => {
 
       // Synchronize default global fiverrUrl if config doesn't have custom one
       const globalSetting = await SiteSetting.findOne({ key: 'global' });
-      const fallbackFiverr = globalSetting?.fiverrUrl || 'https://www.fiverr.com';
+      const fallbackFiverr = globalSetting?.fiverrUrl || 'https://www.fiverr.com/vitali_tech';
 
       if (!config) {
         config = await ClippingConfig.create({

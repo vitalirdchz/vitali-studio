@@ -16,6 +16,9 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const Charte = lazy(() => import('./pages/Charte'));
 const Cgv = lazy(() => import('./pages/Cgv'));
 const Admin = lazy(() => import('./pages/Admin'));
+const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'));
+const PaymentCancel = lazy(() => import('./pages/PaymentCancel'));
+const StripeTestPage = lazy(() => import('./pages/StripeTestPage'));
 
 function Layout({ children }) {
   return (
@@ -116,6 +119,30 @@ export default function App() {
           element={
             <Layout>
               <Cgv />
+            </Layout>
+          }
+        />
+        <Route
+          path="/payment-success"
+          element={
+            <Layout>
+              <PaymentSuccess />
+            </Layout>
+          }
+        />
+        <Route
+          path="/payment-cancel"
+          element={
+            <Layout>
+              <PaymentCancel />
+            </Layout>
+          }
+        />
+        <Route
+          path="/stripe-test"
+          element={
+            <Layout>
+              <StripeTestPage />
             </Layout>
           }
         />

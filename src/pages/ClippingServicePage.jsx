@@ -123,7 +123,7 @@ const DEFAULT_OPTIONS = [
 export default function ClippingServicePage() {
   const [packs, setPacks] = useState(DEFAULT_PACKS);
   const [options, setOptions] = useState(DEFAULT_OPTIONS);
-  const [globalFiverr, setGlobalFiverr] = useState('https://www.fiverr.com');
+  const [globalFiverr, setGlobalFiverr] = useState('https://www.fiverr.com/vitali_tech');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -297,6 +297,74 @@ export default function ClippingServicePage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* ── SECTION : RÉSULTATS & IMPACT POTENTIEL DU CLIPPING ── */}
+        <section className="pt-4">
+          <div className="mb-10 text-center max-w-3xl mx-auto">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#8EAFFF] block mb-2 font-medium">
+              POTENTIEL ALGORITHMIQUE & OBJECTIFS
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F6F8]">
+              Ce que le Clipping peut potentiellement vous apporter
+            </h2>
+            <p className="text-[#B6C0D0] text-sm mt-2 font-sans">
+              Le format court 9:16 est le levier le plus accessible aujourd'hui pour faire découvrir votre contenu. Voici les opportunités concrètes que cette démarche permet d'activer :
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div className="p-6 rounded-2xl bg-[#1A1F2B] border border-[#394150] space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[#11151D] border border-[#394150] flex items-center justify-center text-[#8EAFFF] font-mono font-bold text-sm">
+                01
+              </div>
+              <h3 className="font-display font-bold text-base text-[#F5F6F8]">
+                Démultiplier la portée (Reach)
+              </h3>
+              <p className="text-xs text-[#B6C0D0] leading-relaxed font-sans">
+                Une vidéo longue d'1 heure ne donne qu'une seule opportunité à l'algorithme. En la découpant en 10 extraits percutants, vous testez 10 angles, 10 punchlines et touchez potentiellement des audiences très variées sur TikTok, Shorts et Reels.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#1A1F2B] border border-[#394150] space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[#11151D] border border-[#394150] flex items-center justify-center text-[#8EAFFF] font-mono font-bold text-sm">
+                02
+              </div>
+              <h3 className="font-display font-bold text-base text-[#F5F6F8]">
+                Maximiser la rétention & le watch-time
+              </h3>
+              <p className="text-xs text-[#B6C0D0] leading-relaxed font-sans">
+                La coupe dynamique et le recadrage éliminent les temps morts et hésitations. En captant l'attention dès les 3 premières secondes, le clip a beaucoup plus de chances d'être regardé jusqu'au bout, le critère favori des algorithmes.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#1A1F2B] border border-[#394150] space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[#11151D] border border-[#394150] flex items-center justify-center text-[#8EAFFF] font-mono font-bold text-sm">
+                03
+              </div>
+              <h3 className="font-display font-bold text-base text-[#F5F6F8]">
+                Passerelle vers vos formats longs
+              </h3>
+              <p className="text-xs text-[#B6C0D0] leading-relaxed font-sans">
+                Un court extrait qui intrigue fonctionne comme une bande-annonce : il peut inciter naturellement les spectateurs les plus qualifiés à aller visionner l'épisode complet sur votre chaîne YouTube ou découvrir vos projets.
+              </p>
+            </div>
+          </div>
+
+          {/* Encart Nuance & Déontologie */}
+          <div className="rounded-2xl bg-[#11151D] border border-amber-500/25 p-6 sm:p-7 text-xs sm:text-sm text-[#D6DCE6] leading-relaxed">
+            <div className="flex items-start gap-4">
+              <span className="text-xl shrink-0">⚠️</span>
+              <div className="space-y-1.5">
+                <span className="font-mono text-amber-400 uppercase tracking-wider font-semibold text-xs block">
+                  Transparence & Rigueur :
+                </span>
+                <p className="text-[#B6C0D0] font-sans leading-relaxed">
+                  Le clipping professionnel et le montage dynamique optimisent au maximum les probabilités de performance de vos vidéos. Toutefois, par honnêteté et déontologie, <strong className="text-[#F5F6F8]">aucun résultat de vues, d'abonnés ou de viralité ne peut être garanti à 100%</strong>. Le succès dépend également de l'intérêt intrinsèque de votre sujet, de la valeur de vos propos et de votre régularité de publication. Notre engagement est de vous livrer des vidéos au standard technique et narratif le plus élevé pour donner le meilleur écho possible à votre contenu.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -14,7 +14,7 @@ import Testimonials from '../components/home/Testimonials';
 import HeroDaVinciTimeline from '../components/home/HeroDaVinciTimeline';
 
 export default function Home() {
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
   const [recentRealisations, setRecentRealisations] = useState([]);
   const [loadingRealisations, setLoadingRealisations] = useState(true);
 

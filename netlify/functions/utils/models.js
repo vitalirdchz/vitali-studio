@@ -95,7 +95,7 @@ export const Testimonial =
 const siteSettingSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'global', unique: true },
-    fiverrUrl: { type: String, default: 'https://www.fiverr.com' },
+    fiverrUrl: { type: String, default: 'https://www.fiverr.com/vitali_tech' },
     heroTitle: { type: String, default: 'Montage Vidéo & Clipping IA Premium' },
     heroSubtitle: {
       type: String,
@@ -250,7 +250,7 @@ const clippingConfigSchema = new mongoose.Schema(
       default:
         'Transformez vos vidéos longues en formats courts viraux et percutants sans aucun abonnement.',
     },
-    fiverrUrl: { type: String, default: 'https://www.fiverr.com' },
+    fiverrUrl: { type: String, default: 'https://www.fiverr.com/vitali_tech' },
     packs: [
       {
         id: { type: String },

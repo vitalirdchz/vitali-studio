@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { RiTwitterXLine, RiInstagramLine, RiTiktokLine, RiYoutubeLine } from 'react-icons/ri';
+import { RiYoutubeLine, RiInstagramLine } from 'react-icons/ri';
+import { SiFiverr } from 'react-icons/si';
 import { HiEnvelope, HiArrowRight } from 'react-icons/hi2';
 import { getSettings } from '../../utils/api';
 
@@ -25,12 +26,16 @@ const expertises = [
 
 export default function Footer() {
   const [contactEmail, setContactEmail] = useState('vitali.studio.contact@gmail.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
 
   useEffect(() => {
     getSettings()
       .then((data) => {
         if (data?.contactEmail) {
           setContactEmail(data.contactEmail);
+        }
+        if (data?.fiverrUrl) {
+          setFiverrUrl(data.fiverrUrl);
         }
       })
       .catch(() => {});
@@ -53,10 +58,21 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3 pt-2">
               {[
-                { icon: RiTiktokLine, href: 'https://tiktok.com', label: 'TikTok' },
-                { icon: RiInstagramLine, href: 'https://instagram.com', label: 'Instagram' },
-                { icon: RiYoutubeLine, href: 'https://youtube.com', label: 'YouTube' },
-                { icon: RiTwitterXLine, href: 'https://twitter.com', label: 'Twitter' },
+                {
+                  icon: RiInstagramLine,
+                  href: 'https://www.instagram.com/vitalistudio.clips/',
+                  label: 'Instagram (@vitalistudio.clips)',
+                },
+                {
+                  icon: RiYoutubeLine,
+                  href: 'https://www.youtube.com/@vitali.studio',
+                  label: 'YouTube (@vitali.studio)',
+                },
+                {
+                  icon: SiFiverr,
+                  href: fiverrUrl || 'https://www.fiverr.com/vitali_tech',
+                  label: 'Fiverr (Profil Officiel)',
+                },
               ].map((s, i) => (
                 <a
                   key={i}
@@ -64,6 +80,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
+                  title={s.label}
                   className="w-8 h-8 rounded-lg bg-[#1A1F2B] hover:bg-[#232A38] border border-[#394150] hover:border-[#8EAFFF]/60 flex items-center justify-center text-[#B6C0D0] hover:text-[#8EAFFF] transition"
                 >
                   <s.icon className="w-3.5 h-3.5" />

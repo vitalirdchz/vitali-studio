@@ -13,7 +13,7 @@ import { RiShoppingBag3Line } from 'react-icons/ri';
 import { getSettings, updateSettings } from '../../utils/api';
 
 const defaultSettings = {
-  fiverrUrl: 'https://www.fiverr.com',
+  fiverrUrl: 'https://www.fiverr.com/vitali_tech',
   heroTitle: 'Montage Vidéo & Clipping IA Premium',
   heroSubtitle:
     'Transformez vos contenus longs en clips viraux optimisés pour TikTok, Reels & Shorts — propulsés par l’intelligence artificielle.',
@@ -40,7 +40,7 @@ export default function AdminSettings() {
         const data = await getSettings();
         if (data && typeof data === 'object') {
           setForm({
-            fiverrUrl: data.fiverrUrl || 'https://www.fiverr.com',
+            fiverrUrl: data.fiverrUrl || 'https://www.fiverr.com/vitali_tech',
             heroTitle: data.heroTitle || defaultSettings.heroTitle,
             heroSubtitle: data.heroSubtitle || defaultSettings.heroSubtitle,
             contactEmail: data.contactEmail || defaultSettings.contactEmail,

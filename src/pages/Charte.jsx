@@ -121,7 +121,7 @@ export default function Charte() {
             Passez commande directement en toute confiance pour un résultat rapide, soigné et certifié professionnel.
           </p>
           <a
-            href="https://www.fiverr.com"
+            href="https://www.fiverr.com/vitali_tech"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 py-4 px-8 rounded-xl bg-[#8EAFFF] hover:bg-[#B3CAFF] text-[#0B0D12] font-semibold text-sm transition shadow-lg shadow-[#8EAFFF]/15 active:scale-[0.98]"

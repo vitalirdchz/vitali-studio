@@ -54,7 +54,7 @@ export default function PortfolioPage() {
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [loadingRealisations, setLoadingRealisations] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('Tous');
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
 
   useEffect(() => {
     // Si un lien de partage privé est présent dans l'URL

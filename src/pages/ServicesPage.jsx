@@ -26,7 +26,7 @@ const DEFAULT_COMPLEMENTARY_SERVICES = [
       'Données nettoyées et prêtes à l’emploi',
     ],
     ctaLink: '/contact',
-    ctaText: 'Étudier un besoin',
+    ctaText: 'Être notifié',
   },
   {
     _id: 'default-automation',
@@ -41,7 +41,7 @@ const DEFAULT_COMPLEMENTARY_SERVICES = [
       'Gain de temps massif et fiabilité 100%',
     ],
     ctaLink: '/contact',
-    ctaText: 'Étudier un besoin',
+    ctaText: 'Être notifié',
   },
 ];
 
@@ -165,7 +165,7 @@ export default function ServicesPage() {
                 </h3>
 
                 <p className="text-[#D6DCE6] text-sm sm:text-base leading-relaxed font-sans">
-                  Extraction chirurgicale de vos meilleurs moments à partir de rushs, podcasts, conférences et lives. Recadrage dynamique au ratio vertical 9:16, rythme soutenu et formats optimisés pour maximiser la rétention algorithmique.
+                  Extraction chirurgicale de vos meilleurs moments à partir de rushs, podcasts, conférences et lives. Recadrage dynamique au ratio vertical 9:16, rythme soutenu et formats optimisés pour maximiser vos opportunités de rétention et de découverte organique (sans fausse promesse algorithmique).
                 </p>
 
                 {/* Key Specs Pills */}
@@ -200,18 +200,22 @@ export default function ServicesPage() {
           </motion.div>
         </section>
 
-        {/* ── SECTION 2 : OFFRES COMPLÉMENTAIRES SUR-MESURE ──────── */}
+        {/* ── SECTION 2 : OFFRES EN COURS DE DÉVELOPPEMENT ──────── */}
         <section className="mb-24 pt-12 border-t border-[#394150]">
-          <div className="max-w-2xl mb-8">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#8EAFFF] font-medium">
-              SERVICES SUR-MESURE
+          <div className="max-w-3xl mb-8">
+            <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-medium flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+              <span>02 // EN COURS DE DÉVELOPPEMENT & R&D</span>
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F6F8] mt-1">
-              Data & Automatisations
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F6F8] mt-2">
+              Modules & Pôles Techniques à Venir
             </h2>
-            <p className="text-[#D6DCE6] text-sm mt-2 font-sans">
-              Modules techniques conçus sur-mesure pour fluidifier et accélérer vos flux de travail.
-            </p>
+            <div className="mt-3 p-4 rounded-xl bg-[#11151D] border border-amber-500/20 text-xs sm:text-sm text-[#D6DCE6] leading-relaxed">
+              <span className="text-amber-400 font-semibold font-mono uppercase mr-2">
+                Information importante :
+              </span>
+              Actuellement, <strong>seul le service de Clipping Vidéo 9:16 est actif et ouvert à la commande</strong>. Les modules ci-dessous sont encore en phase de conception et de rodage technique. Ils seront lancés progressivement.
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -234,19 +238,20 @@ export default function ServicesPage() {
               return (
                 <div
                   key={srv._id || srv.id || idx}
-                  className="p-8 flex flex-col justify-between bg-[#1A1F2B] border border-[#394150] hover:border-[#8EAFFF]/60 hover:bg-[#232A38] rounded-2xl transition duration-300 group"
+                  className="p-8 flex flex-col justify-between bg-[#1A1F2B] border border-[#394150] hover:border-amber-400/40 rounded-2xl transition duration-300 group opacity-90 hover:opacity-100"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <div className="w-11 h-11 rounded-xl bg-[#11151D] border border-[#394150] flex items-center justify-center text-[#8EAFFF]">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-1 rounded-md bg-[#11151D] border border-[#394150] text-[11px] font-mono text-[#B6C0D0] uppercase tracking-wide">
-                        {srv.category || 'Sur consultation'}
+                      <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-[10px] font-mono text-amber-300 uppercase tracking-wide flex items-center gap-1.5 font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                        <span>En développement</span>
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-[#F5F6F8] mb-2 group-hover:text-[#8EAFFF] transition-colors">
+                    <h3 className="font-display text-xl font-bold text-[#F5F6F8] mb-2 group-hover:text-amber-300 transition-colors">
                       {srv.title}
                     </h3>
 
@@ -258,7 +263,7 @@ export default function ServicesPage() {
                       <ul className="space-y-2 text-xs font-mono text-[#B6C0D0] mb-6">
                         {srv.features.map((feat, fIdx) => (
                           <li key={fIdx} className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#8EAFFF]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#717F9A]" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -267,26 +272,16 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="pt-4 border-t border-[#394150] flex items-center justify-between text-xs font-mono text-[#B6C0D0]">
-                    <span>Statut : Disponible sur devis</span>
-                    {isExternal ? (
-                      <a
-                        href={srv.ctaLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#8EAFFF] hover:text-[#B3CAFF] transition flex items-center gap-1 font-medium"
-                      >
-                        <span>{srv.ctaText || 'En savoir plus'}</span>
-                        <HiArrowRight className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <Link
-                        to={srv.ctaLink || '/contact'}
-                        className="text-[#8EAFFF] hover:text-[#B3CAFF] transition flex items-center gap-1 font-medium"
-                      >
-                        <span>{srv.ctaText || 'Étudier un besoin'}</span>
-                        <HiArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
+                    <span className="text-amber-400/80 font-medium">
+                      Statut : Bientôt disponible (R&D)
+                    </span>
+                    <Link
+                      to="/contact"
+                      className="text-[#8EAFFF] hover:text-[#B3CAFF] transition flex items-center gap-1 font-medium"
+                    >
+                      <span>Être notifié</span>
+                      <HiArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               );

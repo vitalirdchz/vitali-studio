@@ -124,7 +124,7 @@ export default function AdminClipping() {
     title: 'Clipping Vidéo (TikTok / Reels / Shorts)',
     subtitle:
       'Transformez vos vidéos longues en formats courts viraux et percutants sans aucun abonnement.',
-    fiverrUrl: 'https://www.fiverr.com',
+    fiverrUrl: 'https://www.fiverr.com/vitali_tech',
     packs: DEFAULT_PACKS,
     options: DEFAULT_OPTIONS,
     qualityAdvice:
@@ -145,7 +145,7 @@ export default function AdminClipping() {
           setForm({
             title: data.title || form.title,
             subtitle: data.subtitle || form.subtitle,
-            fiverrUrl: data.fiverrUrl || 'https://www.fiverr.com',
+            fiverrUrl: data.fiverrUrl || 'https://www.fiverr.com/vitali_tech',
             packs: data.packs && data.packs.length > 0 ? data.packs : DEFAULT_PACKS,
             options:
               data.options && data.options.length > 0

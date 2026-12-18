@@ -20,9 +20,9 @@ const DEFAULT_SERVICES = [
       'Sound design percutant & B-rolls dynamiques',
       'Export haute fidélité 1080x1920 60fps',
     ],
-    ctaLink: 'https://www.fiverr.com',
+    ctaLink: 'https://www.fiverr.com/vitali_tech',
     ctaText: 'Commander sur Fiverr',
-    badge: 'Service Phare',
+    badge: '● Actif & Disponible',
   },
   {
     _id: 'default-2',
@@ -34,10 +34,11 @@ const DEFAULT_SERVICES = [
       'Animations graphiques & zooms dynamiques',
       'Mixage audio & mastering voix cristallin',
       'Colorimétrie & étalonnage cinématique',
-      'Optimisation pour l\'algorithme YouTube',
+      'En cours de développement technique',
     ],
-    ctaLink: 'https://www.fiverr.com',
-    ctaText: 'Commander sur Fiverr',
+    ctaLink: '/contact',
+    ctaText: 'Bientôt disponible',
+    badge: 'À venir // En R&D',
   },
   {
     _id: 'default-3',
@@ -49,18 +50,18 @@ const DEFAULT_SERVICES = [
       '2 à 4 vidéos longues 16:9 finalisées',
       'Templates de miniatures & branding sur-mesure',
       'Canal de révision prioritaire direct',
-      'Assurance qualité garantie sous 24h',
+      'Formule en cours de calibrage',
     ],
-    ctaLink: 'https://www.fiverr.com',
-    ctaText: 'Commander sur Fiverr',
-    badge: 'Tout-en-un',
+    ctaLink: '/contact',
+    ctaText: 'Bientôt disponible',
+    badge: 'À venir // En R&D',
   },
 ];
 
 export default function Services() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [globalFiverrUrl, setGlobalFiverrUrl] = useState('https://www.fiverr.com');
+  const [globalFiverrUrl, setGlobalFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
 
   useEffect(() => {
     getSettings().then((data) => {
@@ -175,7 +176,7 @@ export default function Services() {
                   <div className="pt-4 border-t border-white/5">
                     <Button
                       variant={isHighlight ? 'primary' : 'secondary'}
-                      href={service.ctaLink || globalFiverrUrl || 'https://www.fiverr.com'}
+                      href={service.ctaLink || globalFiverrUrl || 'https://www.fiverr.com/vitali_tech'}
                       icon={<HiArrowTopRightOnSquare className="w-4 h-4" />}
                       className="w-full justify-center"
                     >

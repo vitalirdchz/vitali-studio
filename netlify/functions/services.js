@@ -71,7 +71,7 @@ const SEED_SERVICES = [
       'Mixage audio & mastering voix cristallin',
       'Colorimétrie & étalonnage cinématique',
     ],
-    ctaLink: 'https://www.fiverr.com',
+    ctaLink: 'https://www.fiverr.com/vitali_tech',
     ctaText: 'Commander sur Fiverr',
     order: 4,
     active: true,

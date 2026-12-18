@@ -9,7 +9,8 @@ import {
   HiClock,
   HiShieldCheck,
 } from 'react-icons/hi2';
-import { RiShoppingBag3Line } from 'react-icons/ri';
+import { RiShoppingBag3Line, RiYoutubeLine, RiInstagramLine } from 'react-icons/ri';
+import { SiFiverr } from 'react-icons/si';
 import { getFAQ, getSettings, createContactMessage } from '../utils/api';
 
 const DEFAULT_FAQ = [
@@ -48,7 +49,7 @@ const DEFAULT_FAQ = [
 export default function ContactPage() {
   const [faqs, setFaqs] = useState([]);
   const [openFaq, setOpenFaq] = useState(0);
-  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com');
+  const [fiverrUrl, setFiverrUrl] = useState('https://www.fiverr.com/vitali_tech');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -303,6 +304,35 @@ export default function ContactPage() {
               <div className="flex items-center gap-2.5">
                 <HiShieldCheck className="w-4 h-4 text-[#8EAFFF]" />
                 <span>Confidentialité & NDA sur demande</span>
+              </div>
+              <div className="pt-2 border-t border-[#394150]/60 flex items-center gap-2">
+                <a
+                  href="https://www.instagram.com/vitalistudio.clips/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded-lg bg-[#11151D] border border-[#394150] hover:border-[#8EAFFF]/60 hover:text-[#8EAFFF] text-[11px] font-mono transition flex items-center gap-1.5"
+                >
+                  <RiInstagramLine className="w-3.5 h-3.5" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href="https://www.youtube.com/@vitali.studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded-lg bg-[#11151D] border border-[#394150] hover:border-[#8EAFFF]/60 hover:text-[#8EAFFF] text-[11px] font-mono transition flex items-center gap-1.5"
+                >
+                  <RiYoutubeLine className="w-3.5 h-3.5" />
+                  <span>YouTube</span>
+                </a>
+                <a
+                  href={fiverrUrl || 'https://www.fiverr.com/vitali_tech'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded-lg bg-[#11151D] border border-[#394150] hover:border-[#8EAFFF]/60 hover:text-[#8EAFFF] text-[11px] font-mono transition flex items-center gap-1.5"
+                >
+                  <SiFiverr className="w-3.5 h-3.5" />
+                  <span>Fiverr</span>
+                </a>
               </div>
             </div>
           </div>

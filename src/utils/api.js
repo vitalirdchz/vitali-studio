@@ -18,14 +18,31 @@ export async function fetchAPI(endpoint, options = {}) {
     headers,
   });
 
+  const rawText = await response.text();
+  let parsed = null;
+  try {
+    parsed = rawText ? JSON.parse(rawText) : {};
+  } catch {
+    parsed = null;
+  }
+
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ error: response.statusText }));
-    const errorMessage = errorData.error || errorData.message || `Erreur API (${response.status})`;
-    console.error(`[API Error ${response.status}] ${endpoint}:`, errorMessage, errorData);
+    const errorMessage =
+      parsed?.error ||
+      parsed?.message ||
+      `Erreur API (${response.status})${response.statusText ? ` : ${response.statusText}` : ''}`;
+    console.error(`[API Error ${response.status}] ${endpoint}:`, errorMessage, parsed || rawText.slice(0, 200));
     throw new Error(errorMessage);
   }
 
-  return response.json();
+  if (parsed === null) {
+    console.error(`[API Parse Error] ${endpoint}: réponse non-JSON reçue`, rawText.slice(0, 200));
+    throw new Error(
+      `Réponse invalide du serveur (${endpoint}). Assurez-vous que le serveur local est bien lancé.`
+    );
+  }
+
+  return parsed;
 }
 
 // ── Public endpoints ──────────────────────────────────────────────
@@ -377,18 +394,19 @@ export async function uploadVideoToImageKit(file, onProgress = () => {}) {
   }
 
   // 2. Nettoyage du nom de fichier
-  const cleanName = file.name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9.-]/g, '_');
+  const cleanName =
+    (file.name || 'video.mp4')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9.-]/g, '_') || 'video.mp4';
 
   const formData = new FormData();
   formData.append('file', file);
   formData.append('fileName', cleanName);
-  formData.append('publicKey', auth.publicKey);
-  formData.append('signature', auth.signature);
-  formData.append('expire', String(auth.expire));
-  formData.append('token', auth.token);
+  formData.append('publicKey', String(auth.publicKey || '').trim());
+  formData.append('signature', String(auth.signature || '').trim());
+  formData.append('expire', String(auth.expire || '').trim());
+  formData.append('token', String(auth.token || '').trim());
   formData.append('folder', '/vitali-studio/realisations');
   formData.append('useUniqueFileName', 'true');
   formData.append('tags', 'realisation,portfolio,9:16');

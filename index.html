@@ -36,6 +36,53 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Masquer immédiatement et définitivement le badge Netlify (#nl-badge-frame) */
+      #nl-badge-frame,
+      iframe#nl-badge-frame,
+      iframe[title*="Powered by Netlify"],
+      iframe[title*="Netlify"],
+      [id*="nl-badge"],
+      [class*="nl-badge"],
+      netlify-drawer,
+      #netlify-drawer,
+      .netlify-drawer,
+      [data-netlify-drawer],
+      div[class*="netlify-drawer"],
+      iframe[src*="netlify.com"],
+      #netlify-feedback,
+      .netlify-badge {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: fixed !important;
+        left: -9999px !important;
+        bottom: -9999px !important;
+        clip-path: none !important;
+        z-index: -9999 !important;
+      }
+    </style>
+    <script>
+      // Suppression automatique de l'iframe Netlify badge dès son injection
+      (function() {
+        function killBadge() {
+          var b = document.getElementById('nl-badge-frame') || document.querySelector('iframe[title*="Powered by Netlify"]');
+          if (b && b.parentNode) {
+            b.parentNode.removeChild(b);
+          }
+        }
+        killBadge();
+        if (typeof MutationObserver !== 'undefined') {
+          var obs = new MutationObserver(function(mutations) {
+            killBadge();
+          });
+          obs.observe(document.documentElement, { childList: true, subtree: true });
+        }
+      })();
+    </script>
   </head>
   <body class="bg-[#0B0D12] text-[#D6DCE6] antialiased selection:bg-[#8EAFFF]/25 selection:text-[#F5F6F8]">
     <div id="root"></div>
